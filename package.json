@@ -1,0 +1,30 @@
+{
+  "name": "server-pinger",
+  "version": "1.0.0",
+  "description": "Automatic server pinger to prevent downtime due to inactivity",
+  "main": "src/index.js",
+  "bin": {
+    "server-pinger": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "cli": "node src/cli.js"
+  },
+  "keywords": [
+    "server",
+    "pinger",
+    "uptime",
+    "monitor"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.13.5",
+    "commander": "^11.1.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1",
+    "sql.js": "^1.14.0"
+  }
+}

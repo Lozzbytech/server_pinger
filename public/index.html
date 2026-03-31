@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server Pinger</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>Server Pinger</h1>
+      <div class="header-info">
+        <span id="active-count" class="badge">0 active</span>
+        <span id="last-refresh" class="meta">--</span>
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">+ Add URL</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="alert-banner" class="alert-banner hidden"></div>
+    <div id="url-list" class="url-grid">
+      <p class="empty-state" id="empty-state">No URLs being monitored. Add one to get started.</p>
+    </div>
+  </main>
+
+  <!-- Add/Edit Modal -->
+  <div id="add-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Add URL</h2>
+        <button class="btn-close" onclick="closeModal('add-modal')">&times;</button>
+      </div>
+      <form id="url-form" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="url-input">URL</label>
+          <input type="url" id="url-input" placeholder="https://example.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="interval-input">Interval (seconds)</label>
+            <input type="number" id="interval-input" value="300" min="30" max="86400" required>
+          </div>
+          <div class="form-group">
+            <label for="timeout-input">Timeout (ms)</label>
+            <input type="number" id="timeout-input" value="10000" min="1000" max="60000" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('add-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div id="history-modal" class="modal hidden">
+    <div class="modal-content modal-wide">
+      <div class="modal-header">
+        <h2 id="history-title">Ping History</h2>
+        <button class="btn-close" onclick="closeModal('history-modal')">&times;</button>
+      </div>
+      <div id="history-body">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Status</th>
+              <th>Response Time</th>
+              <th>Result</th>
+              <th>Error</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+        <div class="pagination" id="history-pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="preview-modal" class="modal hidden">
+    <div class="modal-content modal-preview">
+      <div class="modal-header">
+        <h2 id="preview-title">Live Preview</h2>
+        <button class="btn-close" onclick="closeModal('preview-modal')">&times;</button>
+      </div>
+      <div class="preview-modal-body">
+        <iframe id="preview-modal-iframe" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
